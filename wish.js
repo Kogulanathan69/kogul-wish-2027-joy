@@ -179,26 +179,37 @@ function card(data){
   g.strokeStyle=['#ffbd6155','#fb965551','#ffcf8790','#ffe6a759'][i];g.lineWidth=1.8;
   g.beginPath();g.moveTo(0,1710+36*i);g.bezierCurveTo(300,1940+i*17,800,1650+i*19,1080,1820+i*29);g.stroke()
  }
- g.textAlign='left';
- const gold=g.createLinearGradient(0,837,0,982);
+ const oc=document.createElement('canvas');oc.width=1600;oc.height=180;
+ const o=oc.getContext('2d',{willReadFrequently:true});
+ const gold=o.createLinearGradient(0,15,0,145);
  gold.addColorStop(0,'#ffbf60');gold.addColorStop(.42,'#fff1b9');gold.addColorStop(1,'#edab53');
- function line(text,y,font,color,width=910){
-  let f=font;g.font=f;
-  let w=g.measureText(text).width;
-  if(w>width){
-   const m=f.match(/(\d+(?:\.\d+)?)px/);
-   if(m){
-    const scaled=Math.max(12,Math.floor(parseFloat(m[1])*(width/w)));
-    f=f.replace(m[0],scaled+'px');
-    g.font=f;w=g.measureText(text).width;
+ function line(text,y,font,color,width=910,glow=false){
+  if(!text)return;
+  const W=oc.width,H=oc.height,baseY=125;
+  o.clearRect(0,0,W,H);
+  o.save();
+  o.textAlign='left';o.textBaseline='alphabetic';
+  o.font=font;o.fillStyle=color;
+  if(glow){o.shadowColor='rgba(236,113,40,0.45)';o.shadowBlur=12}
+  o.fillText(text,30,baseY);
+  o.restore();
+  const d=o.getImageData(0,0,W,H).data;
+  let minX=W,maxX=-1;
+  for(let py=0;py<H;py+=2){
+   const row=py*W*4;
+   for(let px=0;px<W;px+=2){
+    if(d[row+px*4+3]>10){if(px<minX)minX=px;if(px>maxX)maxX=px}
    }
   }
-  g.fillStyle=color;
-  g.fillText(text,Math.max(40,(1080-w)/2),y);
+  if(maxX<minX)return;
+  minX=Math.max(0,minX-4);maxX=Math.min(W-1,maxX+4);
+  const aw=maxX-minX+1,scale=aw>width?width/aw:1;
+  const dw=aw*scale,dh=H*scale;
+  g.drawImage(oc,minX,0,aw,H,(1080-dw)/2,y-baseY*scale,dw,dh);
  }
  const en=data.i===1,cream='#ffefdc',honey='#ffcf8a';
  if(!data.group){g.save();g.translate(0,-145)}
- if(!en){g.save();g.shadowColor='rgba(236,113,40,0.45)';g.shadowBlur=14;line(title[data.i],957,'58px TamSerif, Tamil','#ffd98a',958);g.restore()}
+ if(!en)line(title[data.i],957,'58px TamSerif, Tamil','#ffd98a',958,true);
  else line(title[data.i],957,'italic 119px Ser',gold,958);
  if(data.to)line(greeting(data,data.i),1069,en?'italic 74px Ser, Tamil':'50px TamSerif, Letter',honey,884);
  else{
@@ -264,5 +275,5 @@ $('guide').hidden=replying;
 $('guide').textContent=!original&&d.to?'Choose '+d.to+' in WhatsApp or share the link.':'Share the greeting link or save the image for your Story.';
 $('ready').querySelector('h2').textContent=original?'Share this wish':replying?'Your reply to Kogul':d.to?'For '+d.to:'Your wish is ready';
 $('copy').querySelector('span').textContent='Copy link';$('manual').hidden=true;$('edit').hidden=original;$('download').hidden=true;$('card').hidden=true;show(false);
-try{await Promise.all([artwork(d.group).decode(),document.fonts.load('51px Letter'),document.fonts.load('60px TamSerif','இனிய'),document.fonts.ready,document.fonts.load('italic 76px Ser'),document.fonts.load('66px Ser'),document.fonts.load('44px Tamil','வாழ்த்து')]);if(active!==d)return;card(d);$('zoom').disabled=false;$('pending').hidden=true;$('download').href=$('card').toDataURL('image/png');$('card').hidden=false;$('download').hidden=false}catch{if(active!==d)return;$('pending').textContent='Preview unavailable';$('guide').textContent='Image unavailable. You can still share the greeting link.'}}
+try{await Promise.all([artwork(d.group).decode(),document.fonts.load('51px Letter'),document.fonts.load('58px TamSerif','இனிய புத்தாண்டு வாழ்த்துகள்'),document.fonts.ready,document.fonts.load('italic 76px Ser'),document.fonts.load('66px Ser'),document.fonts.load('44px Tamil','இனிய புத்தாண்டு வாழ்த்துகள்')]);if(active!==d)return;card(d);$('zoom').disabled=false;$('pending').hidden=true;$('download').href=$('card').toDataURL('image/png');$('card').hidden=false;$('download').hidden=false}catch{if(active!==d)return;$('pending').textContent='Preview unavailable';$('guide').textContent='Image unavailable. You can still share the greeting link.'}}
 on('copy',async()=>{try{await navigator.clipboard.writeText(url);$('copy').querySelector('span').textContent='Copied ✓'}catch{$('manual').hidden=false;$('manual').value=url;$('manual').select()}})
