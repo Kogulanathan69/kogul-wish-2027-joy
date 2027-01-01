@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wishlight · Happy New Year 2027</title>
+<meta name="description" content="Open your greeting and make a card for a friend in Tamil or English.">
+<meta property="og:title" content="Happy New Year 2027 ✨ A wish for you">
+<meta property="og:description" content="Open your greeting and make a card for a friend in Tamil or English.">
+<meta property="og:image" content="https://kogulanathan69.github.io/kogul-wish-2027-joy/wish-2027.jpg">
+<meta property="og:image:secure_url" content="https://kogulanathan69.github.io/kogul-wish-2027-joy/wish-2027.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Wishlight New Year 2027">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wishlight">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kogulanathan69.github.io/kogul-wish-2027-joy/wish-2027.jpg">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#260d23">
+<link rel="preload" href="sky.png" as="image"><link rel="stylesheet" href="style.css"></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 14Q10 15 10 23Q11 15 19 14Q11 13 10 4ZM19 1Q19 6 15 6Q19 6 19 10Q19 6 23 6Q19 6 19 1Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 14 14 19 12 21Z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="m8 11 7-5M8 13l7 5"/></symbol>
+</defs></svg>
+<div id="night"></div><div id="fleet"></div>
+<header><div class="logo"><svg viewBox="0 0 34 42"><path d="M16 2Q15 16 3 20Q15 23 16 39Q18 23 30 20Q18 16 16 2Z"/><path d="M5 6Q14 19 5 34M27 6Q18 19 27 34"/></svg>Wishlight</div>
+<button id="make"><svg><use href="#spark"/></svg>Create a wish</button></header>
+<nav id="langs" aria-label="Wish language"><button id="ta" lang="ta">தமிழ்</button><button id="en">English</button></nav><main>
+<article>
+<div class="over" id="dear">A WISH FOR YOU</div>
+<h1>Happy New Year<span>2027</span></h1>
+<p id="words"></p>
+<div class="by">With love, <em id="author"></em></div>
+<div class="actions"><button id="friend" class="gold"><svg><use href="#send"/></svg><span>Wish a friend</span></button><button id="like" aria-pressed="false"><svg><use href="#heart"/></svg><span>Like</span></button><button id="shareNow" aria-label="Share this wish" title="Share this wish"><svg><use href="#share"/></svg></button></div>
+<button id="feedbackOpen" hidden><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6"/></svg><span>Leave a comment</span></button></article>
+<div id="portrait"><img id="lamp" src="vanakkam.png" alt="A Tamil woman in a silk saree greeting you with folded hands"></div></main>
+<canvas id="dust"></canvas>
+<dialog id="feedback"><button id="closeComment" aria-label="Close comment">×</button>
+ <form id="commentForm"><h2 id="commentTitle">Leave a comment</h2>
+ <p id="commentInfo" class="note">Tell the creator what you think of Wishlight. Only the site owner can read your comment.</p>
+ <label><span id="nameLabel">Name (optional)</span><input id="commentName" maxlength="40"></label>
+ <label><span id="bodyLabel">Your comment</span><textarea id="commentBody" rows="5" required maxlength="500"></textarea></label>
+ <p id="commentStatus" role="status"></p>
+ <button class="gold wide" id="submitComment">Send privately</button></form></dialog>
+ <dialog id="panel" aria-label="Greeting card"><button id="close" aria-label="Close">×</button>
+<form id="editor"><div class="over">WISHLIGHT · 2027</div><h2 id="headline">Create a wish</h2>
+<div class="pair"><label>From<input id="sender" required maxlength="28" placeholder="Your name" autocomplete="given-name"></label><label>To<input id="recipient" maxlength="28" placeholder="Everyone"></label></div>
+<div class="row"><div id="choices"><button type="button" id="editTa">தமிழ்</button><button type="button" id="editEn">English</button></div><button type="button" id="shuffle">✧ New idea</button></div>
+<textarea aria-label="Wish" id="message" required maxlength="300" rows="6"></textarea>
+<div class="details"><small id="count"></small><p id="editorNote" class="note">Anyone with your link can read the names and wish.</p></div>
+<button type="submit" class="gold wide"><svg><use href="#spark"/></svg>Make my card</button><button type="button" class="returnFriend" hidden>Back to friend’s card</button></form>
+<section id="ready" hidden>
+ <div class="preview"><button type="button" id="zoom" aria-label="Enlarge card" disabled><canvas id="card" width="1080" height="1920" hidden></canvas><span id="pending">Preparing your card…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+ <div class="tools"><div class="over">Wishlight · 2027</div><h2>Your wish is ready</h2>
+ <div id="sendBox" hidden><button class="gold wide" id="sendDirect">Send to Kogul</button><p class="note" id="directInfo" role="status"></p></div><p class="note" id="guide"></p>
+<div id="sharing"><div class="pair"><a id="wa" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A10 10 0 1 1 8 21L2 22Z"/><path d="M8 7c-3 3 5 11 8 9l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg><span>WhatsApp</span></a><a id="fb" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 22v-9h3l.6-4H14V7c0-1.3.4-2 2-2h2V2h-3c-3.4 0-5 2.1-5 5v2H7v4h3v9Z"/></svg><span>Facebook</span></a></div>
+<div class="pair"><button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg><span>Copy link</span></button><a id="download" download="Wishlight-2027.png"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span>Save image</span></a></div>
+<input id="manual" readonly hidden aria-label="Copy this wish link"></div>
+ <div class="moreActions"><button id="edit">Edit wish</button><button id="another">Wish another friend</button></div>
+ <div id="optional" hidden><button id="toOwner">Reply to Kogul</button><small>Optional private message</small></div>
+ <button type="button" class="returnFriend" hidden>Back to friend’s card</button></div></section>
+</dialog><output id="toast" role="status"></output>
+<script src="wish.js"></script></body></html>
